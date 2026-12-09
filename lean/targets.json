@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $G$ be any finite connected simple unweighted undirected graph on $n$ vertices, and let $A(G)$ be its real adjacency matrix. Let $m(G)$ be the largest multiplicity of an eigenvalue of $A(G)$. If $S\\subseteq V(G)$ is a set of pairwise strongly cospectral vertices with respect to $A(G)$, must\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\nhold for every such graph and every such set?",
@@ -30,9 +30,9 @@
         ],
         "locator": "arXiv:2111.01265v2, §3, p. 15, opening paragraph immediately after Theorem 3.11, final clause of “It would be interesting to check whether …”",
         "path": "README.md",
-        "prior_credit": "Árnadóttir and Godsil established the largest-multiplicity bound for normal Cayley graphs. Monterde asks about its general extension in the cited paragraph.",
-        "revision": "2b20608c4682ac8ae6390540e4828ddd225ecf46",
-        "sha256": "1d8610df3f5f1ba3f677c39de442ce078217259387897a9e1a09905e249b0997"
+        "prior_credit": "Árnadóttir and Godsil established the normal Cayley bound. Monterde posed the general extension on p. 15. In the same version, Corollary 6.9(1) and Lemma 2.9(1) imply the ordinary-adjacency counterexample on the complete bipartite graph with part sizes two and three. TrureTuring supplies the formal disproof.",
+        "revision": "afb2f7f807628412d33bf4d5b90b79bf823e7e1a",
+        "sha256": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d"
       },
       "state": "preparing",
       "target_digest": "2339e12f3b9dcda49f8a61f26f59e9f597cdfca5e18a7e71576a13224e5b0f38"
