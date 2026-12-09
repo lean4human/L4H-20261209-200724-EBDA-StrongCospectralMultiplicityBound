@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200724-EBDA-StrongCospectralMultiplicityBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite connected simple unweighted undirected graph on $n$ vertices, and let $A(G)$ be its real adjacency matrix. Let $m(G)$ be the largest multiplicity of an eigenvalue of $A(G)$. If $S\\subseteq V(G)$ is a set of pairwise strongly cospectral vertices with respect to $A(G)$, must\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\nhold for every such graph and every such set?",
+          "title": "A multiplicity bound for strongly cospectral vertices in connected simple graphs (Monterde)",
+          "value": "The question asks whether the size of a strongly cospectral set is controlled by the largest adjacency eigenspace in connected simple graphs, where those spectral projectors may have unequal diagonal entries."
+        },
+        "zh": {
+          "statement": "设 $G$ 是任意有限连通简单无权无向图，有 $n$ 个顶点。记 $A(G)$ 为实邻接矩阵，$m(G)$ 为 $A(G)$ 的特征值的最大重数。若 $S\\subseteq V(G)$ 中的顶点关于 $A(G)$ 两两强共谱，是否对每个这样的 $G$ 和 $S$ 都有\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\n成立？",
+          "title": "连通简单图中强共谱顶点个数的重数上界（Monterde）",
+          "value": "该问题考察在谱投影的对角元可以不相等的连通简单图中，邻接特征空间的最大维数能否控制两两强共谱的顶点个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hermie Monterde"
+        ],
+        "locator": "arXiv:2111.01265v2, §3, p. 15, opening paragraph immediately after Theorem 3.11, final clause of “It would be interesting to check whether …”",
+        "path": "README.md",
+        "prior_credit": "Árnadóttir and Godsil established the largest-multiplicity bound for normal Cayley graphs. Monterde asks about its general extension in the cited paragraph.",
+        "revision": "2b20608c4682ac8ae6390540e4828ddd225ecf46",
+        "sha256": "1d8610df3f5f1ba3f677c39de442ce078217259387897a9e1a09905e249b0997"
+      },
+      "state": "preparing",
+      "target_digest": "2339e12f3b9dcda49f8a61f26f59e9f597cdfca5e18a7e71576a13224e5b0f38"
+    }
+  }
 }
