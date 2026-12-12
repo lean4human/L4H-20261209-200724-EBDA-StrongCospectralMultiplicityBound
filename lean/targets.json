@@ -24,6 +24,30 @@
           "value": "该问题考察在谱投影的对角元可以不相等的连通简单图中，邻接特征空间的最大维数能否控制两两强共谱的顶点个数。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes order zero. The empty set and singleton sets are permitted. A nonspectral parameter gives the zero projector.",
+        "correspondence": {
+          "conclusion": "The positive proposition asserts the upper bound given by the graph order divided by the greatest eigenvalue multiplicity.",
+          "correspondence": "Finite vertex labels, orthonormal-basis outer-product projectors, real signs chosen separately at each pair and parameter, and the supremum of real eigenspace dimensions reproduce the frozen manuscript. The bilingual statements keep the same positive universal inequality.",
+          "definitions": "Orthogonal eigenspace projectors of the real adjacency matrix define strong cospectrality using one sign per eigenvalue and vertex pair.",
+          "hypotheses": "The selected domain is all finite connected simple unweighted undirected graphs and their pairwise adjacency strongly cospectral vertex sets.",
+          "reviewer": "site-review-ShywU-M_v7u3D3VNyiVid1yDbnEIYODj8ETU9OIDjR0",
+          "scope": "The registered statement is the ordinary-adjacency subcase of the universal extension. The earlier clause about other graph classes and the p. 14 tree question are separate. The frozen manuscript records written-result because the paper's Corollary 6.9(1) and Lemma 2.9(1) imply a counterexample in this scope.",
+          "source_statement": "The final clause of the p. 15 paragraph following Theorem 3.11 asks whether the preceding normal Cayley bound extends in general to generalized adjacency. The frozen statement selects ordinary adjacency for finite connected simple unweighted undirected graphs."
+        },
+        "dependencies": "The target uses Mathlib adjacency, Hermitian spectral decomposition, real eigenspace dimensions and real division. The fixed TrureTuring declaration is a dependency of the separately cited disproof.",
+        "domains": "Vertices are indexed by Fin n on a connected simple graph. The test set is a Finset of vertices and the adjacency entries and spectral parameters are real.",
+        "evidence": {
+          "audit_sha256": "76d8ba3a846c04f2574369abf0c2c74264d8bcb8857f99050c8a0e3716fabd64",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e454955465a50605c174ca413e5b2e6280d7f1f62ffd5f9e7886fa5ac2346f14"
+        },
+        "nonvacuity": "Order one admits a connected simple graph and the registered K_{2,3} witness admits a two-element strongly cospectral set.",
+        "preparer": "site-publication-afb2f7f807628412d33bf4d5b90b79bf823e7e1a",
+        "reviewer": "site-review-ShywU-M_v7u3D3VNyiVid1yDbnEIYODj8ETU9OIDjR0",
+        "source_sha256": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d",
+        "target_digest": "2339e12f3b9dcda49f8a61f26f59e9f597cdfca5e18a7e71576a13224e5b0f38"
+      },
       "source": {
         "authors": [
           "Hermie Monterde"
@@ -34,7 +58,7 @@
         "revision": "afb2f7f807628412d33bf4d5b90b79bf823e7e1a",
         "sha256": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2339e12f3b9dcda49f8a61f26f59e9f597cdfca5e18a7e71576a13224e5b0f38"
     }
   }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness supplies a vertex and excludes Fin 0. Order one is permitted.",
+      "clause": "connected-simple-graphs",
+      "conclusion": "The bound is evaluated under the connected simple unweighted graph restriction stated in the manuscript.",
+      "definitions": "SimpleGraph gives symmetric loop-free adjacency. A bijection to Fin n labels any finite vertex set of order n.",
+      "dependencies": "The real adjacency matrix has entry one for adjacent vertices and zero elsewhere.",
+      "hypotheses": "G.Connected restricts the graph. Decidable adjacency supplies its zero-one adjacency matrix on the finite type.",
+      "nonvacuity": "The one-vertex graph is connected and admits its singleton vertex set as a test set.",
+      "quantifiers": "The target ranges over every natural order and every connected simple graph on that many labeled vertices.",
+      "scope_and_credit": "Monterde p. 2 states “Throughout this paper, X denotes a connected weighted undirected graph with possible loops but no\nmultiple edges.” It defines the simple and unweighted restrictions in these words: “We say that X is simple if X has no\nloops, X is positively weighted (resp., negatively weighted ) if all edge weights in X are positive (respectively,\nnegative), and X is unweighted if all edges of X have weight one.” The manuscript selects that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix of an edge-free connected one-vertex graph is the real zero matrix and is included.",
+      "clause": "ordinary-adjacency-specialization",
+      "conclusion": "The real adjacency matrix determines both the projectors and the maximum eigenspace dimension in the bound.",
+      "definitions": "In Definition 1.2(1), alpha and beta zero and gamma one give the usual real adjacency matrix.",
+      "dependencies": "Mathlib supplies G.adjMatrix ℝ and its symmetry, which gives the real Hermitian witness in the projector definition.",
+      "hypotheses": "The simple unweighted graph has symmetric zero-one adjacency and excludes loops by the SimpleGraph type.",
+      "nonvacuity": "The connected complete bipartite witness of part sizes two and three has this ordinary zero-one adjacency.",
+      "quantifiers": "The choice of ordinary adjacency is fixed uniformly for each finite connected simple graph in the target.",
+      "scope_and_credit": "The saved text of Monterde p. 4 reads “Note that if α = β = 0 and γ = 1, then\nA = A,”. Here the two adjacency symbols denote the generalized matrix and its ordinary specialization, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated eigenvalue contributes all its basis vectors. A nonspectral parameter gives the zero matrix.",
+      "clause": "ordinary-adjacency-projectors",
+      "conclusion": "Multiplying by Pi.single u 1 applies the projector to the coordinate vector at u.",
+      "definitions": "The selected rank-one outer products sum to the orthogonal projector onto the real shifted kernel.",
+      "dependencies": "The construction uses Mathlib spectral decomposition and the real outer product.",
+      "hypotheses": "Symmetry of ordinary real adjacency gives the Hermitian matrix and its orthonormal eigenbasis.",
+      "nonvacuity": "A nonempty real symmetric adjacency matrix has an orthonormal eigenbasis and at least one real eigenvalue.",
+      "quantifiers": "For each graph and real spectral parameter, the filtered sum selects every basis vector with that eigenvalue.",
+      "scope_and_credit": "Monterde §2 p. 4 specifies that “each Ej is the orthogonal projection matrix onto the\neigenspace associated with λj .” The filtered sum realizes that projector using the real orthonormal eigenbasis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices take sign one. Both columns vanish off the spectrum and sign one suffices there too.",
+      "clause": "pairwise-strong-cospectrality",
+      "conclusion": "The displayed projector equality is the real symmetric case of strong cospectrality.",
+      "definitions": "A real scalar of absolute value one is a sign. The vectors are the two columns of the same spectral projector.",
+      "dependencies": "The relation uses each projected coordinate vector and real scalar multiplication.",
+      "hypotheses": "Both vertices belong to the finite set and their projections use the same adjacency matrix and parameter.",
+      "nonvacuity": "Every singleton satisfies the pair premise. The registered upstream counterexample gives a two-element set.",
+      "quantifiers": "Every ordered pair of vertices in the set gets a scalar separately at each real spectral parameter.",
+      "scope_and_credit": "Monterde §2 p. 4 gives the unit-scalar condition and explicitly states the real-symmetric sign specialization: “strongly cospectral if for each j, (2.4) holds for some c ∈ C with |c| = 1.\n\nNote that cospectrality, parallelism and strong cospectrality with respect to H are equivalence relations.\nIf H is real symmetric, then u and v are parallel with respect to H if the constant c in (2.4) is real, and\nstrongly cospectral with respect to H if Ej eu = ±Ej ev for each j”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonspectral parameters contribute zero. Connectedness and the real spectral theorem give a positive maximum.",
+      "clause": "largest-adjacency-multiplicity",
+      "conclusion": "The natural value used in the denominator is the largest adjacency eigenvalue multiplicity.",
+      "definitions": "The natural-valued supremum is a maximum because eigenspace dimensions are bounded by the vertex count.",
+      "dependencies": "Module.End.eigenspace and Module.finrank use the linear map of the same real adjacency matrix.",
+      "hypotheses": "Real symmetric adjacency is diagonalizable, so eigenvalue multiplicity equals the real eigenspace dimension.",
+      "nonvacuity": "The one-vertex graph has a one-dimensional zero eigenspace and maximum one.",
+      "quantifiers": "The supremum ranges over all real parameters for each fixed graph.",
+      "scope_and_credit": "Monterde p. 15 says “n is the largest multiplicity of an eigenvalue of A”. The manuscript calls it m(G) and reserves n for the number of vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is allowed and satisfies the inequality. The denominator is positive on connected graphs.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The target asserts the positive non-strict upper bound. Its negation is the solution direction.",
+      "definitions": "The left side is the set cardinality. The numerator is the graph order. All three natural values are cast to the reals.",
+      "dependencies": "The denominator and hypothesis use the same real adjacency matrix. The quotient is real division.",
+      "hypotheses": "The graph is connected and each ordered pair from the set is strongly cospectral for ordinary adjacency.",
+      "nonvacuity": "The registered K_{2,3} witness supplies the two-element set at order five with largest multiplicity at least three.",
+      "quantifiers": "For every connected graph in scope and every finite set satisfying the pairwise condition, the inequality is asserted.",
+      "scope_and_credit": "Árnadóttir and Godsil establish the bound for normal Cayley graphs. Monterde poses the extension on p. 15. The two nonadjacent apexes of a double cone on the edgeless three-vertex graph form a strongly cospectral pair by Corollary 6.9(1). The whole graph is the connected K_{2,3}. Lemma 2.9(1) places the three independent false-twin differences e_0−e_1, e_2−e_3 and e_2−e_4 in its zero eigenspace. Thus the largest multiplicity is at least three and 2 > 5/3 ≥ 5/m(G). The pinned TrureTuring declaration supplies the formal disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "连通性排除零阶图，所以最大特征空间维数为正。空集与单元素顶点集仍包含在量化范围内。",
+      "clause": "zh-universal-upper-bound",
+      "conclusion": "中文题面的答案方向与冻结英文题面一致，Lean 目标断言正向非严格上界，已有解答给出其否证。",
+      "definitions": "中文题面以 n 表示图的阶数，以 m(G) 表示普通实邻接矩阵的特征值最大重数。",
+      "dependencies": "题面的集合大小、图阶数和重数对应 Lean 中转换为实数的自然数，公式除法在实数域中计算。",
+      "hypotheses": "图为有限连通简单无权无向图，所取顶点集的元素关于同一实邻接矩阵两两强共谱。",
+      "nonvacuity": "连通完全二部图 K_{2,3} 的两个锥顶给出满足前提的二元素顶点集，并实际超过上界。",
+      "quantifiers": "中文题面明确对每个这样的图和顶点集提出同一个全称不等式，量词与 Lean 一致。",
+      "scope_and_credit": "中文题面选取 Monterde 第 15 页全称提问的普通邻接特例。同版论文结果蕴含反例，TrureTuring 提供形式化否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e454955465a50605c174ca413e5b2e6280d7f1f62ffd5f9e7886fa5ac2346f14",
+  "repository": "lean4human/L4H-20261209-200724-EBDA-StrongCospectralMultiplicityBound",
+  "reviewer_operation": "site-review-ShywU-M_v7u3D3VNyiVid1yDbnEIYODj8ETU9OIDjR0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full archived p. 15 question and antecedent read “We mention an interesting result of Árnadóttir and Godsil which states that if X is a normal Cay-\nley graph and n is the largest multiplicity of an eigenvalue of A, then the number of pairwise adjacency\nstrongly cospectral vertices is bounded above by |V (X)|/n [4, Theorem 6.1]. It would be interesting to check\nwhether this bound holds for other classes of graphs, and in general whenever M = A.” The final clause after Theorem 3.11 governs this registration. The manuscript takes the ordinary-adjacency instance from Definition 1.2 and the standing connected graph convention. The anchored clauses account for both language versions, the graph domain, eigenspace projectors, pairwise signs, maximum real eigenspace dimension, and the positive universal upper bound. The separate graph-class clause and p. 14 tree question have independent scopes. The two nonadjacent apexes of a double cone on the edgeless three-vertex graph form a strongly cospectral pair by Corollary 6.9(1). The whole graph is the connected K_{2,3}. Lemma 2.9(1) places the three independent false-twin differences e_0−e_1, e_2−e_3 and e_2−e_4 in its zero eigenspace. Thus the largest multiplicity is at least three and 2 > 5/3 ≥ 5/m(G). The original passage has the form of a question. The corrected written-result registration credits the mathematical implications of the same version.",
+  "source_digest": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d",
+  "target_id": "proposition"
+}

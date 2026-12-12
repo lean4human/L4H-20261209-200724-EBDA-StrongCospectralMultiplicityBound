@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite connected simple unweighted undirected graph on $n$ vertices, and let $A(G)$ be its real adjacency matrix.",
+      "id": "connected-simple-graphs",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Monterde, arXiv:2111.01265v2, §3, p. 15, immediately after Theorem 3.11. This target takes the ordinary-adjacency case of the proposed general extension, with simple unweighted graphs and the paper’s standing connectedness assumption. In Definition 1.2 this is the case $\\alpha=\\beta=0$ and $\\gamma=1$.",
+      "id": "ordinary-adjacency-specialization",
+      "lean_fragment": "let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real eigenvalue $\\theta$ of $A(G)$, write $E_\\theta$ for the orthogonal projector onto $\\ker(A(G)-\\theta I)$ and $e_u$ for the coordinate vector at $u$.",
+      "id": "ordinary-adjacency-projectors",
+      "lean_fragment": "noncomputable def StrongCospectralMultiplicityBound.projector {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (θ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ,\n    vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Strong cospectrality of $u$ and $v$ means that for each $\\theta$ there is a sign $s_\\theta\\in\\{-1,1\\}$ with $E_\\theta e_u=s_\\theta E_\\theta e_v$. The sign may depend on the pair and the eigenvalue.",
+      "id": "pairwise-strong-cospectrality",
+      "lean_fragment": "  ∀ θ : ℝ, ∃ c : ℝ, |c| = 1 ∧\n    (StrongCospectralMultiplicityBound.projector G θ).mulVec (Pi.single u 1) =\n      c • (StrongCospectralMultiplicityBound.projector G θ).mulVec (Pi.single v 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m(G)$ be the largest multiplicity of an eigenvalue of $A(G)$.",
+      "id": "largest-adjacency-multiplicity",
+      "lean_fragment": "noncomputable def StrongCospectralMultiplicityBound.maxMultiplicity {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ :=\n  sSup (Set.range fun θ : ℝ =>\n    Module.finrank ℝ (Module.End.eigenspace (G.adjMatrix ℝ).mulVecLin θ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite connected simple unweighted undirected graph on $n$ vertices, and let $A(G)$ be its real adjacency matrix. Let $m(G)$ be the largest multiplicity of an eigenvalue of $A(G)$. If $S\\subseteq V(G)$ is a set of pairwise strongly cospectral vertices with respect to $A(G)$, must\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\nhold for every such graph and every such set?",
+      "id": "universal-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →\n    ∀ S : Finset (Fin n),\n      (∀ u ∈ S, ∀ v ∈ S, StrongCospectralMultiplicityBound.stronglyCospectral G u v) →\n      (S.card : ℝ) ≤ (n : ℝ) / (StrongCospectralMultiplicityBound.maxMultiplicity G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $G$ 是任意有限连通简单无权无向图，有 $n$ 个顶点。记 $A(G)$ 为实邻接矩阵，$m(G)$ 为 $A(G)$ 的特征值的最大重数。若 $S\\subseteq V(G)$ 中的顶点关于 $A(G)$ 两两强共谱，是否对每个这样的 $G$ 和 $S$ 都有\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\n成立？",
+      "id": "zh-universal-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →\n    ∀ S : Finset (Fin n),\n      (∀ u ∈ S, ∀ v ∈ S, StrongCospectralMultiplicityBound.stronglyCospectral G u v) →\n      (S.card : ℝ) ≤ (n : ℝ) / (StrongCospectralMultiplicityBound.maxMultiplicity G : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-afb2f7f807628412d33bf4d5b90b79bf823e7e1a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the ordinary-adjacency subcase of the universal extension and supplies a precise statement for verification of its disproof.",
+      "credit": "Árnadóttir and Godsil established the normal Cayley bound. Monterde posed the general extension on p. 15. In the same version, Corollary 6.9(1) and Lemma 2.9(1) imply the ordinary-adjacency counterexample on the complete bipartite graph with part sizes two and three. TrureTuring supplies the formal disproof. The p. 15 sentence is a question in form. The registration as a written result reflects what the same paper's results imply in the frozen scope.",
+      "motivation": "The normal Cayley bound motivates asking whether the largest adjacency eigenspace also controls strongly cospectral sets in connected simple graphs.",
+      "statement": "Let $G$ be any finite connected simple unweighted undirected graph on $n$ vertices, and let $A(G)$ be its real adjacency matrix. Let $m(G)$ be the largest multiplicity of an eigenvalue of $A(G)$. If $S\\subseteq V(G)$ is a set of pairwise strongly cospectral vertices with respect to $A(G)$, must\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\nhold for every such graph and every such set?",
+      "title": "A multiplicity bound for strongly cospectral vertices in connected simple graphs (Monterde)"
+    },
+    "zh": {
+      "contribution": "冻结目标把全称推广提问的普通邻接特例写成明确的 Lean 命题，供验证该命题的否证。",
+      "credit": "Árnadóttir 与 Godsil 建立了正常 Cayley 图的重数上界。Monterde 在第 15 页提出推广，同版推论 6.9(1) 与引理 2.9(1) 蕴含普通邻接反例。TrureTuring 提供形式化否证。原文形式为提问，本站按书面已知结果登记。",
+      "motivation": "正常 Cayley 图的重数上界引出连通简单图中的对应问题，即最大邻接特征空间的维数能否控制强共谱顶点集的大小。",
+      "statement": "设 $G$ 是任意有限连通简单无权无向图，有 $n$ 个顶点。记 $A(G)$ 为实邻接矩阵，$m(G)$ 为 $A(G)$ 的特征值的最大重数。若 $S\\subseteq V(G)$ 中的顶点关于 $A(G)$ 两两强共谱，是否对每个这样的 $G$ 和 $S$ 都有\n\n$$|S|\\le \\frac{n}{m(G)}$$\n\n成立？",
+      "title": "连通简单图中强共谱顶点个数的重数上界（Monterde）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200724-EBDA-StrongCospectralMultiplicityBound",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes order zero. The empty set and singleton sets are permitted. A nonspectral parameter gives the zero projector.",
+    "correspondence": {
+      "conclusion": "The positive proposition asserts the upper bound given by the graph order divided by the greatest eigenvalue multiplicity.",
+      "correspondence": "Finite vertex labels, orthonormal-basis outer-product projectors, real signs chosen separately at each pair and parameter, and the supremum of real eigenspace dimensions reproduce the frozen manuscript. The bilingual statements keep the same positive universal inequality.",
+      "definitions": "Orthogonal eigenspace projectors of the real adjacency matrix define strong cospectrality using one sign per eigenvalue and vertex pair.",
+      "hypotheses": "The selected domain is all finite connected simple unweighted undirected graphs and their pairwise adjacency strongly cospectral vertex sets.",
+      "reviewer": "site-review-ShywU-M_v7u3D3VNyiVid1yDbnEIYODj8ETU9OIDjR0",
+      "scope": "The registered statement is the ordinary-adjacency subcase of the universal extension. The earlier clause about other graph classes and the p. 14 tree question are separate. The frozen manuscript records written-result because the paper's Corollary 6.9(1) and Lemma 2.9(1) imply a counterexample in this scope.",
+      "source_statement": "The final clause of the p. 15 paragraph following Theorem 3.11 asks whether the preceding normal Cayley bound extends in general to generalized adjacency. The frozen statement selects ordinary adjacency for finite connected simple unweighted undirected graphs."
+    },
+    "dependencies": "The target uses Mathlib adjacency, Hermitian spectral decomposition, real eigenspace dimensions and real division. The fixed TrureTuring declaration is a dependency of the separately cited disproof.",
+    "domains": "Vertices are indexed by Fin n on a connected simple graph. The test set is a Finset of vertices and the adjacency entries and spectral parameters are real.",
+    "nonvacuity": "Order one admits a connected simple graph and the registered K_{2,3} witness admits a two-element strongly cospectral set.",
+    "preparer": "site-publication-afb2f7f807628412d33bf4d5b90b79bf823e7e1a",
+    "reviewer": "site-review-ShywU-M_v7u3D3VNyiVid1yDbnEIYODj8ETU9OIDjR0",
+    "source_sha256": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d",
+    "target_digest": "2339e12f3b9dcda49f8a61f26f59e9f597cdfca5e18a7e71576a13224e5b0f38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hermie Monterde"
+    ],
+    "locator": "arXiv:2111.01265v2, §3, p. 15, opening paragraph immediately after Theorem 3.11, final clause of “It would be interesting to check whether …”",
+    "path": "README.md",
+    "prior_credit": "Árnadóttir and Godsil established the normal Cayley bound. Monterde posed the general extension on p. 15. In the same version, Corollary 6.9(1) and Lemma 2.9(1) imply the ordinary-adjacency counterexample on the complete bipartite graph with part sizes two and three. TrureTuring supplies the formal disproof.",
+    "revision": "afb2f7f807628412d33bf4d5b90b79bf823e7e1a",
+    "sha256": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d"
+  },
+  "source_digest": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d",
+  "sources": {
+    "README.md": {
+      "sha256": "97eef02321536bb9c1af683458cf92f1648d8fadfa56f8c8ca1c3b1610aa125d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\n\n/-- The real adjacency spectral projector at θ, given by the orthonormal eigenbasis. -/\nnoncomputable def StrongCospectralMultiplicityBound.projector {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (θ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ,\n    vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)\n\n/-- Strong cospectrality for the ordinary adjacency matrix. -/\ndef StrongCospectralMultiplicityBound.stronglyCospectral {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : Prop :=\n  ∀ θ : ℝ, ∃ c : ℝ, |c| = 1 ∧\n    (StrongCospectralMultiplicityBound.projector G θ).mulVec (Pi.single u 1) =\n      c • (StrongCospectralMultiplicityBound.projector G θ).mulVec (Pi.single v 1)\n\n/-- The largest dimension of a real adjacency eigenspace. -/\nnoncomputable def StrongCospectralMultiplicityBound.maxMultiplicity {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ :=\n  sSup (Set.range fun θ : ℝ =>\n    Module.finrank ℝ (Module.End.eigenspace (G.adjMatrix ℝ).mulVecLin θ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →\n    ∀ S : Finset (Fin n),\n      (∀ u ∈ S, ∀ v ∈ S, StrongCospectralMultiplicityBound.stronglyCospectral G u v) →\n      (S.card : ℝ) ≤ (n : ℝ) / (StrongCospectralMultiplicityBound.maxMultiplicity G : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "2339e12f3b9dcda49f8a61f26f59e9f597cdfca5e18a7e71576a13224e5b0f38"
+  },
+  "target_id": "proposition"
+}
